@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XO Arena - Cyber Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="splash-screen" class="screen">
+        <div class="loader-content">
+            <h1 class="neon-text-blue">XO ARENA</h1>
+            <div class="loader-bar"><div class="progress"></div></div>
+            <p class="credits">Created by EGL | Main Dev: Youssef</p>
+        </div>
+    </div>
+
+    <div id="main-menu" class="menu-container">
+        <h1 class="game-logo neon-text-blue">XO ARENA</h1>
+        <h2 class="neon-text-pink">SELECT MODE</h2>
+        <div class="menu-buttons">
+            <button class="menu-btn btn-blue" id="btn-ai-mode">🤖 VS AI</button>
+            <button class="menu-btn btn-purple" id="btn-one-device">👥 ONE DEVICE</button>
+            <button class="menu-btn btn-pink" id="btn-random-match">🎲 RANDOM MATCH</button>
+            <button class="menu-btn btn-blue" id="btn-online-hub">🌐 ONLINE ROOM CODE</button>
+        </div>
+    </div>
+
+    <div id="ai-difficulty-menu" class="menu-container hidden">
+        <h2 class="neon-text-pink">DIFFICULTY</h2>
+        <div class="menu-buttons">
+            <button class="menu-btn btn-blue" id="btn-easy">🟢 EASY</button>
+            <button class="menu-btn btn-purple" id="btn-medium">🟡 MEDIUM</button>
+            <button class="menu-btn btn-pink" id="btn-hard">🔴 IMPOSSIBLE (HARD)</button>
+            <button class="menu-btn btn-back" id="btn-back-from-ai">⬅️ BACK</button>
+        </div>
+    </div>
+
+    <div id="online-hub" class="menu-container hidden">
+        <h2 class="neon-text-blue">ROOM CODE</h2>
+        <div class="menu-buttons">
+            <button class="menu-btn btn-blue" id="btn-create-room">🧱 CREATE ROOM</button>
+            <div class="or-separator">OR</div>
+            <input type="text" id="room-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="menu-btn btn-purple" id="btn-join-room">🔑 JOIN ROOM</button>
+            <button class="menu-btn btn-back" id="btn-back-to-menu">⬅️ BACK</button>
+        </div>
+    </div>
+
+    <div id="status-panel" class="menu-container hidden">
+        <h2 id="status-title" class="neon-text-blue">SEARCHING...</h2>
+        <div class="radar-loader"></div>
+        <p id="status-desc">Searching for rival...</p>
+        <button class="menu-btn btn-blue hidden" id="btn-copy-code" style="margin-top: 15px;">📋 COPY CODE</button>
+    </div>
+
+    <div id="countdown-layer" class="fullscreen-layer hidden">
+        <div id="countdown-number" class="neon-text-pink">3</div>
+    </div>
+
+    <div id="game-arena" class="arena-container hidden">
+        <div class="arena-header">
+            <div class="player-indicator active" id="indicator-p1">Player X</div>
+            <div class="vs-label neon-text-pink">VS</div>
+            <div class="player-indicator" id="indicator-p2">Opponent O</div>
+        </div>
+        <div id="room-display" class="room-id-tag hidden">ROOM: <span id="current-room-text">-</span></div>
+        
+        <div class="xo-grid">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+    </div>
+
+    <div id="end-screen" class="fullscreen-layer hidden">
+        <div class="end-content menu-container">
+            <h1 id="end-status" class="neon-text-blue">YOU WIN!</h1>
+            <button class="menu-btn btn-purple" id="btn-rematch">🎮 PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
